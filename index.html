@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Ventas</title>
+
+  <!-- Enlaza la hoja de estilos CSS externa -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Librerías externas -->
+  <!-- PapaParse: para leer archivos CSV en el navegador -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <!-- Chart.js: para crear gráficos interactivos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- === Barra Lateral (Sidebar) === -->
+  <div class="sidebar">
+    <h2>Panel</h2>
+    <ul>
+      <!-- Items del menú con atributo data-section que vincula cada item a su sección -->
+      <li data-section="inicio" class="active"> Inicio</li> <!-- Activo por defecto -->
+      <li data-section="ventas"> Ventas Mensuales</li>
+      <li data-section="productos"> Top Productos</li>
+      <li data-section="pagos"> Métodos de Pago</li>
+      <li data-section="paises"> Ventas por País</li>
+    </ul>
+  </div>
+
+  <!-- === Contenido Principal === -->
+  <div class="main">
+    <header>
+      <h1>Dashboard de Ventas</h1>
+    </header>
+
+    <!-- --- Sección Inicio --- -->
+    <section id="inicio" class="section active">
+      <!-- Contenedor de KPIs -->
+      <div class="kpi-container">
+        <div class="kpi-card">
+          <h3>Total Ingresos</h3>
+          <!-- Aquí se actualizará dinámicamente con JS -->
+          <p id="kpi-total-revenue">...</p>
+        </div>
+        <div class="kpi-card">
+          <h3>Unidades Vendidas</h3>
+          <p id="kpi-total-units">...</p>
+        </div>
+        <div class="kpi-card">
+          <h3>Transacciones</h3>
+          <p id="kpi-total-transactions">...</p>
+        </div>
+        <div class="kpi-card">
+          <h3>Promedio por Orden</h3>
+          <p id="kpi-avg-order-value">...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- --- Sección Ventas Mensuales --- -->
+    <section id="ventas" class="section">
+      <h2>Ventas Mensuales</h2>
+      <div class="chart-container">
+        <!-- Canvas para gráfico de ventas mensuales -->
+        <canvas id="monthlySalesChart"></canvas>
+      </div>
+    </section>
+
+    <!-- --- Sección Top Productos --- -->
+    <section id="productos" class="section">
+      <h2>Top 5 Productos</h2>
+      <div class="chart-container">
+        <!-- Canvas para gráfico de los productos más vendidos -->
+        <canvas id="topProductsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- --- Sección Métodos de Pago --- -->
+    <section id="pagos" class="section">
+      <h2>Métodos de Pago</h2>
+      <div class="chart-container">
+        <!-- Canvas para gráfico de métodos de pago -->
+        <canvas id="paymentMethodsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- --- Sección Ventas por País --- -->
+    <section id="paises" class="section">
+      <h2>Ventas por País</h2>
+      <div class="chart-container">
+        <!-- Canvas para gráfico de ventas por país -->
+        <canvas id="salesByCountryChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <!-- Enlaza el archivo JS principal que controla la lógica del dashboard -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* === ESTILO MODERNISTA DEL DASHBOARD === */
+
+/* Reset global y fuente */
+* {
+  margin: 0;                 /* Elimina márgenes por defecto de todos los elementos */
+  padding: 0;                /* Elimina padding por defecto */
+  box-sizing: border-box;    /* Incluye padding y border dentro del width/height */
+  font-family: "Poppins", sans-serif; /* Fuente moderna y legible */
+}
+
+/* Estilo general del body */
+body {
+  display: flex;             /* Contenedor flex para sidebar + main */
+  height: 100vh;             /* Ocupa toda la altura de la ventana */
+  background: #f4f6f9;       /* Fondo claro y neutro */
+  color: #333;               /* Color de texto predeterminado */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 240px;              /* Ancho fijo del sidebar */
+  background: linear-gradient(180deg, #003180, #008fa1); /* Degradado azul */
+  color: #fff;               /* Texto blanco */
+  display: flex;             /* Flex para organización interna */
+  flex-direction: column;    /* Elementos verticales */
+  padding: 1.5rem;           /* Espaciado interno */
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2); /* Sombra lateral */
+}
+
+.sidebar h2 {
+  text-align: center;        /* Centra el título del sidebar */
+  font-size: 1.4rem;         /* Tamaño del título */
+  margin-bottom: 1.5rem;     /* Separación inferior */
+}
+
+.sidebar ul {
+  list-style: none;          /* Quita los bullets de la lista */
+}
+
+.sidebar li {
+  padding: 0.8rem 1rem;      /* Espaciado interno de los items */
+  margin: 0.4rem 0;          /* Separación entre items */
+  border-radius: 8px;        /* Bordes redondeados */
+  cursor: pointer;           /* Cambia el cursor al pasar por encima */
+  transition: 0.3s;          /* Transición suave para hover */
+}
+
+.sidebar li:hover {
+  background: rgba(255, 255, 255, 0.15); /* Resalta al pasar el mouse */
+}
+
+.sidebar li.active {
+  background: #38bdf8;       /* Color de fondo del item activo */
+  color: #000;               /* Texto oscuro para contraste */
+  font-weight: 600;          /* Más peso al texto */
+}
+
+/* --- Main --- */
+.main {
+  flex: 1;                   /* Ocupa el espacio restante al lado del sidebar */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;          /* Scroll vertical si el contenido es largo */
+  background: #f9fafb;       /* Fondo claro del main */
+  padding: 1rem 2rem;        /* Espaciado interno */
+}
+
+header {
+  display: flex;             /* Header en flex para distribuir contenido */
+  align-items: center;
+  justify-content: space-between; /* Separación entre elementos del header */
+  padding-bottom: 1rem;      /* Espacio inferior */
+  border-bottom: 2px solid #00ffd5; /* Línea decorativa */
+}
+
+header h1 {
+  font-size: 1.8rem;         /* Tamaño del título principal */
+  color: #000000;            /* Color del texto */
+}
+
+/* --- KPI Cards --- */
+.kpi-container {
+  display: grid;             /* Grid para organizar KPIs */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Responsive */
+  gap: 1.2rem;               /* Espacio entre cards */
+  margin-top: 1.5rem;        /* Separación superior */
+}
+
+.kpi-card {
+  background: linear-gradient(135deg, #4bc5fd, #12b8ff); /* Degradado moderno */
+  color: #fff;               /* Texto blanco */
+  border-radius: 12px;       /* Bordes redondeados */
+  padding: 1rem 1.5rem;      /* Espaciado interno */
+  text-align: center;        /* Centra texto */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra suave */
+  transition: transform 0.3s; /* Animación al hacer hover */
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px); /* Efecto flotante al pasar el mouse */
+}
+
+.kpi-card h3 {
+  font-size: 1.1rem;         /* Tamaño del título KPI */
+  margin-bottom: 0.6rem;     /* Separación con valor */
+  opacity: 0.9;              /* Ligera transparencia para estilo */
+}
+
+.kpi-card p {
+  font-size: 1.4rem;         /* Tamaño del valor KPI */
+  font-weight: 600;           /* Más peso visual */
+}
+
+/* --- Charts --- */
+.chart-container {
+  width: 100%;               /* Ocupa todo el ancho disponible */
+  height: 400px;             /* Altura fija para los gráficos */
+  margin: 1.5rem 0;          /* Espaciado vertical */
+  background: #fff;          /* Fondo blanco para contraste */
+  border-radius: 12px;       /* Bordes redondeados */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+  padding: 1rem;             /* Espaciado interno */
+}
+
+/* --- Sections --- */
+.section {
+  display: none;             /* Se ocultan por defecto */
+}
+
+.section.active {
+  display: block;            /* Solo se muestra la sección activa */
+}
+
+h2 {
+  color: #00ccffa4;          /* Color destacado para títulos de sección */
+  margin-bottom: 1rem;       /* Separación inferior */
+  font-weight: 600;          /* Peso del texto */
+}
